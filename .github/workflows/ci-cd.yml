@@ -1,0 +1,31 @@
+name: SCADA MLOps CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  train-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m src.acquire
+      - run: dvc add data/raw.csv
+      - run: dvc repro --force
+      - run: python -m pytest -q
+      - run: docker build -t scada-mlops .
+      - run: |
+          docker run -d --name scada -p 8000:8000 scada-mlops
+          trap 'docker logs scada; docker rm -f scada' EXIT
+          for i in $(seq 1 30); do if curl -fsS localhost:8000/health; then break; fi; sleep 2; done
+          curl -fsS localhost:8000/health | grep 'true'
+          curl -fsS -H 'Content-Type: application/json' -d '{"PRODUCTION_TYPE":"L","TT_101_PV":300,"TT_102_PV":310,"ST_101_PV":1500,"MOTOR_101_TORQUE":40,"TOOL_101_RUNTIME":100}' localhost:8000/predict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-evidence
+          path: |
+            reports/*.json
+            dvc.lock
+            mlflow.db
+            mlruns/
+            mlartifacts/

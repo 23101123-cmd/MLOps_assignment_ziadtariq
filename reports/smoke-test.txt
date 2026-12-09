@@ -1,0 +1,85 @@
+Rows: 800 200
+{
+  "logistic": {
+    "average_precision": 0.8321746032772219,
+    "roc_auc": 0.9857425883970411,
+    "f1": 0.6399941443419703,
+    "recall": 0.925,
+    "precision": 0.492781954887218
+  },
+  "random_forest": {
+    "average_precision": 1.0,
+    "roc_auc": 1.0,
+    "f1": 0.9161904761904761,
+    "recall": 0.861111111111111,
+    "precision": 1.0
+  },
+  "selected": "random_forest"
+}
+{'accuracy': 0.995, 'precision': 1.0, 'recall': 0.9090909090909091, 'f1': 0.9523809523809523, 'roc_auc': 1.0, 'average_precision': 1.0, 'confusion_matrix': [[189, 0], [1, 10]]}
+{
+  "numeric_drift": {
+    "Air temperature [K]": {
+      "ks": 0.0,
+      "p": 1.0
+    },
+    "Process temperature [K]": {
+      "ks": 0.0,
+      "p": 1.0
+    },
+    "Rotational speed [rpm]": {
+      "ks": 0.425,
+      "p": 1.3969162950232394e-16
+    },
+    "Torque [Nm]": {
+      "ks": 0.535,
+      "p": 1.464559370199308e-26
+    },
+    "Tool wear [min]": {
+      "ks": 0.0,
+      "p": 1.0
+    }
+  },
+  "type_total_variation": 0.0,
+  "baseline_alert_rate": 0.05,
+  "current_alert_rate": 0.24,
+  "baseline_performance": {
+    "accuracy": 0.995,
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "confusion_matrix": [
+      [
+        189,
+        0
+      ],
+      [
+        1,
+        10
+      ]
+    ]
+  },
+  "current_performance": {
+    "accuracy": 0.805,
+    "precision": 0.20833333333333334,
+    "recall": 0.9090909090909091,
+    "f1": 0.3389830508474576,
+    "roc_auc": 0.8689273689273689,
+    "average_precision": 0.1969141919676679,
+    "confusion_matrix": [
+      [
+        151,
+        38
+      ],
+      [
+        1,
+        10
+      ]
+    ]
+  },
+  "review_required": true
+}
+...                                                                      [100%]
+3 passed in 1.23s

@@ -1,0 +1,18 @@
+flowchart TD
+ A[AI4I benchmark] --> B[DVC raw data]
+ B --> C[Preprocess and split]
+ C --> D[Train two classifiers]
+ D --> E[MLflow tracking]
+ D --> F[Select by CV average precision]
+ F --> G[Held-out evaluation]
+ F --> H[Docker FastAPI]
+ C --> I[OPC UA replay server]
+ I --> J[Read-only OPC UA client]
+ J --> H
+ H --> K[Prediction log]
+ K --> L[Streamlit dashboard]
+ K --> M[Drift monitoring]
+ G --> M
+ M --> N[Human review and retraining]
+ O[GitHub Actions] --> C
+ O --> H
