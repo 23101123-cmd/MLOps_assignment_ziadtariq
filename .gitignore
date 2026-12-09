@@ -1,0 +1,1 @@
+.venv/\n__pycache__/\n.pytest_cache/\nmlruns/\nmlartifacts/\nmlflow.db*\nreports/predictions.jsonl\nreports/monitor_live.json\n.dvc/cache/\n.dvc/tmp/\n
