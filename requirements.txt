@@ -1,0 +1,1 @@
+numpy==1.26.4\npandas==2.2.3\nscipy==1.14.1\nscikit-learn==1.5.2\njoblib==1.4.2\nPyYAML==6.0.2\nfastapi==0.115.6\nuvicorn==0.34.0\nhttpx==0.28.1\npytest==8.3.4\nmlflow==2.19.0\ndvc==3.58.0\nasyncua==1.1.5\nstreamlit==1.41.1\n
