@@ -1,0 +1,25 @@
+stages:
+  preprocess:
+    cmd: python -m src.preprocess
+    deps: [data/raw.csv, src/preprocess.py, src/common.py]
+    outs: [data/train.csv, data/test.csv]
+  train:
+    cmd: python -m src.train
+    deps: [data/train.csv, src/train.py, src/common.py]
+    params: [forest]
+    outs: [models/best.joblib, models/logistic.joblib, models/random_forest.joblib]
+    metrics:
+      - reports/experiments.json:
+          cache: false
+  evaluate:
+    cmd: python -m src.evaluate
+    deps: [models/best.joblib, data/test.csv, src/evaluate.py, src/common.py]
+    metrics:
+      - reports/evaluation.json:
+          cache: false
+  monitor:
+    cmd: python -m src.monitor --simulate
+    deps: [models/best.joblib, data/test.csv, src/monitor.py, src/evaluate.py, src/common.py]
+    metrics:
+      - reports/monitor_shifted.json:
+          cache: false
